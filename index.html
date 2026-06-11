@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookies e Tema</title>
+  <!-- Vincula o arquivo de estilos para definir cores, layout e tema escuro/claro -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Estrutura principal da página que contém todo o conteúdo visível -->
+  <div class="page-shell">
+    <header>
+      <div>
+        <h1>Exemplo de Cookies na Web</h1>
+        <p>Salve preferências como tema claro/escuro e nome do usuário usando cookies.</p>
+      </div>
+      <!-- Botão que alterna o tema e carrega a preferência do cookie -->
+      <button id="themeToggle" class="btn">Carregar Tema</button>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Personalize sua interface</h2>
+        <p>Escolha um tema e insira seu nome para ver como funciona o armazenamento com cookies.</p>
+
+        <div class="controls">
+          <label for="username">Seu nome:</label>
+          <!-- Campo de entrada onde o usuário digita seu nome -->
+          <input id="username" type="text" placeholder="Digite seu nome" />
+          <!-- Botão para salvar o nome em cookie -->
+          <button id="saveName" class="btn primary">Salvar nome</button>
+        </div>
+
+        <div class="controls">
+          <div class="topic-controls-header">
+            <span>Gere 28 tópicos aleatórios e escolha os seus favoritos:</span>
+            <div class="topic-buttons">
+              <button id="generateTopics" class="btn secondary">Gerar tópicos</button>
+              <button id="saveSelectedTopics" class="btn primary">Salvar escolhidos</button>
+            </div>
+          </div>
+          <div id="topicOptions" class="topic-options">Clique em gerar para ver opções.</div>
+        </div>
+
+        <!-- Mensagem de boas-vindas que mostra o nome salvo pelo cookie -->
+        <div class="status" id="welcomeMessage">Olá! Escreva seu nome e salve.</div>
+        <!-- Área onde os tópicos de interesse salvos são exibidos -->
+        <div class="topics" id="topicPreview">Tópicos de interesse aparecerão aqui quando gerar.</div>
+      </section>
+
+      <section class="card game-card">
+        <h2>Segunda Parte: Jogo de imagens</h2>
+        <p id="tutorialText">Leia o tutorial abaixo antes de iniciar o jogo.</p>
+
+        <div class="game-start-row">
+          <button id="startGame" class="btn primary">Jogar</button>
+          <div class="game-stats">
+            <span>Pontuação: <strong id="gameScore">0</strong></span>
+            <span>Tempo: <strong id="gameTimer">30</strong>s</span>
+          </div>
+        </div>
+
+        <div id="gameStatus" class="status">Clique em Jogar para iniciar. Você deve acertar as imagens que não têm a ver com seus tópicos favoritos.</div>
+        <div id="gameArea" class="game-area" aria-label="Área do jogo"></div>
+      </section>
+
+      <section class="card">
+        <h2>Informações sobre cookies</h2>
+        <p>Os cookies permitem lembrar escolhas entre visitas. Aqui usamos cookies simples para:</p>
+        <ul>
+          <li>Guardar o modo claro/escuro</li>
+          <li>Guardar o nome de quem está usando</li>
+          <li>Guardar tópicos de interesse gerados aleatoriamente</li>
+        </ul>
+        <!-- Exibe a lista de cookies atualmente armazenados no navegador -->
+        <div class="cookie-info" id="cookieList"></div>
+        <!-- Limpa todos os cookies usados pela aplicação -->
+        <button id="clearCookies" class="btn secondary">Limpar cookies</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>Exemplo educacional de cookies com HTML, CSS e JavaScript.</p>
+    </footer>
+  </div>
+
+  <!-- Importa o JavaScript que controla cookies, tema e interação do usuário -->
+  <script src="script.js"></script>
+</body>
+</html>

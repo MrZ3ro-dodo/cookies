@@ -1,0 +1,327 @@
+/* Variáveis CSS globais usadas para cores, bordas e sombras */
+:root {
+  --bg: #eef1ff;
+  --surface: rgba(255, 255, 255, 0.95);
+  --card: #ffffff;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --accent: #4f46e5;
+  --accent-strong: #3730a3;
+  --border: rgba(79, 70, 229, 0.18);
+  --shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+/* Estilos base do corpo com fonte, fundo e cor do texto */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.18) 0%, transparent 28%),
+    linear-gradient(180deg, #eef1ff 0%, #f8f9ff 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Tema escuro: apenas muda as variáveis de cor ao aplicar a classe body.dark */
+body.dark {
+  --bg: #090b14;
+  --surface: rgba(18, 20, 32, 0.94);
+  --card: #121529;
+  --text: #f8fafc;
+  --text-muted: #b7c2db;
+  --accent: #8b93ff;
+  --accent-strong: #c3c7ff;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+}
+
+/* Container central que limita a largura e adiciona preenchimento */
+.page-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px;
+}
+
+/* Header exibe o título e o botão em linha com espaçamento */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+/* Título principal da página */
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1.05;
+}
+
+/* Texto de apoio com cor mais suave e largura controlada */
+p {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  max-width: 640px;
+}
+
+/* Estilização do cartão para agrupar seções de conteúdo */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  margin-bottom: 22px;
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.topic-controls-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.topic-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Rótulos com destaque para melhor leitura */
+label {
+  font-weight: 600;
+}
+
+/* Campo de entrada do nome do usuário */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+}
+
+.topic-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(79, 70, 229, 0.06);
+}
+
+.topic-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid rgba(79, 70, 229, 0.12);
+  cursor: pointer;
+}
+
+.topic-item input {
+  accent-color: var(--accent);
+}
+
+.topic-item span {
+  color: var(--text);
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Estilo base dos botões com sombra e animação */
+.btn {
+  border: none;
+  border-radius: 16px;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  background: rgba(79, 70, 229, 0.14);
+  color: var(--text);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.14);
+}
+
+/* Botão principal com cor de destaque */
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-strong);
+}
+
+/* Botão secundário com borda suave */
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.status {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--text);
+}
+
+.topics {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+}
+
+.cookie-info {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(79, 70, 229, 0.06);
+  color: var(--text-muted);
+  min-height: 96px;
+}
+
+.game-card {
+  position: relative;
+}
+
+.game-start-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  margin-bottom: 18px;
+}
+
+.game-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.game-area {
+  position: relative;
+  min-height: 340px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(79, 70, 229, 0.05);
+  overflow: hidden;
+}
+
+.game-item {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  background: var(--card);
+  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  overflow: hidden;
+}
+
+.game-item img {
+  width: 100%;
+  height: 75px;
+  object-fit: cover;
+}
+
+.game-item span {
+  margin-top: 8px;
+  display: block;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--text);
+  padding: 0 8px 12px;
+}
+
+.game-item.correct {
+  border-color: #22c55e;
+  box-shadow: 0 20px 40px rgba(34, 197, 94, 0.24);
+}
+
+.game-item.wrong {
+  border-color: #ef4444;
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.24);
+}
+
+.game-item.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.game-item span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0 6px;
+}
+
+.game-item.correct {
+  border-color: #22c55e;
+}
+
+.game-item.wrong {
+  border-color: #ef4444;
+}
+
+.game-item.clicked {
+  opacity: 0.66;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .game-item {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+/* Rodapé simples com texto de apoio */
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* Ajuste responsivo para telas menores */
+@media (max-width: 700px) {
+  header {
+    align-items: flex-start;
+  }
+}
